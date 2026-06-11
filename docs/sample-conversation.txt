@@ -1,0 +1,38 @@
+Sample Conversation — Rule-Based Chatbot (Nova)
+================================================
+
+[10:15:01] BOT (Nova): Hello Guest! I'm Nova, your rule-based assistant. Type 'help' to see what I can do.
+
+[10:15:10] USER (Guest): hello
+[10:15:11] BOT (Nova): Hello Guest! Great to see you. How can I assist you today?
+
+[10:15:22] USER (Guest): my name is Humaira
+[10:15:23] BOT (Nova): Nice to meet you, Humaira! I'll remember your name.
+
+[10:15:35] USER (Humaira): who are you
+[10:15:36] BOT (Nova): I am Nova, a rule-based Java chatbot built to demonstrate OOP principles. I match your messages using regex patterns — no AI APIs needed!
+
+[10:15:48] USER (Humaira): help
+[10:15:49] BOT (Nova): Here are things I can help with:
+• Greetings — say hello or hi
+• Farewells — say bye or goodbye
+• About me — ask who or what you are
+• Your name — say "my name is [name]"
+• Feelings — tell me how you feel
+• Time & date — ask for the current time
+Type any message and I'll match it against my rules!
+
+[10:16:02] USER (Humaira): This is awesome, thank you!
+[10:16:03] BOT (Nova): You're welcome, Humaira! Happy to help anytime. I'm glad you're feeling positive!
+
+[10:16:15] USER (Humaira): what time
+[10:16:16] BOT (Nova): The current time is 10:16:16.
+
+[10:16:25] USER (Humaira): tell me about java oop
+[10:16:26] BOT (Nova): Java OOP is fascinating! This app demonstrates: Classes, Encapsulation, Inheritance, Polymorphism, Abstraction, Composition, Interfaces, and Exception Handling.
+
+[10:16:40] USER (Humaira): xyz random unknown
+[10:16:41] BOT (Nova): I'm not sure I understand. Try typing 'help' for available commands.
+
+[10:16:50] USER (Humaira): bye
+[10:16:51] BOT (Nova): Goodbye Humaira! It was nice chatting with you. Come back anytime!

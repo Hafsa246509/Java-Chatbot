@@ -1,0 +1,390 @@
+# Chatbot Rules Configuration
+# Format: priority|regex_pattern|response|category
+# Higher priority numbers are evaluated first
+
+100|(?i)^(help|commands|\?)$|Here are things I can help with: Java programming, Python basics, AI concepts, Computer Science fundamentals, Software Engineering principles, Data Structures, Algorithms, Web Development, Database concepts, and general programming questions. Just ask me anything!|help
+
+95|(?i)^(hi|hello|hey|howdy|greetings)\b|Hello {name}! Great to see you. I can help with Java, Python, AI, CS, and Software Engineering topics. What would you like to know?|greeting
+
+95|(?i)^(good\s*(morning|afternoon|evening))$|Good {timeOfDay}, {name}! I'm {botName}, ready to help with programming and tech questions.|greeting
+
+90|(?i)^(bye|goodbye|see you|farewell|exit|quit)\b|Goodbye {name}! It was nice chatting with you. Come back anytime for more programming help!|farewell
+
+85|(?i)(who are you|what are you|your name|about you)|(I'm|I am) {botName}, a rule-based Java chatbot with extensive knowledge about programming, AI, and computer science. Ask me anything!|about
+
+80|(?i)(what can you do|how do you work|capabilities)|I can answer questions about Java, Python, Artificial Intelligence, Machine Learning, Data Structures, Algorithms, Software Engineering, Web Development, Databases, and general Computer Science concepts.|about
+
+75|(?i)(how are you|how r u|how do you feel)|I'm functioning perfectly, thank you for asking! Ready to help with any programming questions, {name}. How can I assist you today?|conversation
+
+70|(?i)(thank you|thanks|thx)|You're welcome, {name}! Happy to help with your programming journey. Ask me anything else!|gratitude
+
+65|(?i)(what time|current time)|The current time is {time}.|utility
+
+60|(?i)(what day|what date|today's date)|Today is {date}.|utility
+
+# Java Programming Questions
+58|(?i)(what is java|java definition|java language)|Java is a high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. It's known for its write-once, run-anywhere philosophy.|java
+
+57|(?i)(java version|latest java|java 17|java 11|java 8)|Java 17 is the current LTS (Long-Term Support) version. Java 11 and Java 8 are also widely used LTS versions. Each version brings new features, performance improvements, and security updates.|java
+
+56|(?i)(jvm|java virtual machine|what is jvm)|The JVM (Java Virtual Machine) is the engine that provides the runtime environment for Java applications. It converts Java bytecode into machine-specific code and manages memory, garbage collection, and platform independence.|java
+
+55|(?i)(jdk|java development kit|what is jdk)|The JDK (Java Development Kit) is a software development environment used for developing Java applications. It includes the JVM, Java Runtime Environment (JRE), and development tools like javac compiler and jdb debugger.|java
+
+54|(?i)(jre|java runtime environment|what is jre)|The JRE (Java Runtime Environment) provides the libraries, JVM, and other components to run Java applications. It's a subset of the JDK and doesn't include development tools.|java
+
+53|(?i)(oop|object oriented programming|what is oop)|Object-Oriented Programming (OOP) is a programming paradigm based on objects containing data and methods. Key principles include: Encapsulation, Inheritance, Polymorphism, and Abstraction. Java is a classic OOP language.|java
+
+52|(?i)(class|java class|what is a class)|A class in Java is a blueprint or template for creating objects. It defines the properties (fields) and behaviors (methods) that objects of that class will have. For example: public class Car { String color; void drive() { } }|java
+
+51|(?i)(object|java object|what is an object)|An object is an instance of a class. It has state (fields) and behavior (methods). Objects are created using the 'new' keyword: Car myCar = new Car();|java
+
+50|(?i)(inheritance|java inheritance|extends)|Inheritance allows a class to acquire properties and methods of another class. In Java, use 'extends' keyword: public class Dog extends Animal { }. It promotes code reuse and establishes parent-child relationships.|java
+
+49|(?i)(polymorphism|java polymorphism|what is polymorphism)|Polymorphism means many forms. In Java, it allows objects of different classes to be treated as objects of a common superclass. Includes method overloading (compile-time) and method overriding (runtime).|java
+
+48|(?i)(encapsulation|java encapsapsulation|what is encapsulation)|Encapsulation is hiding internal state and requiring interaction through methods. In Java, use private fields and public getter/setter methods. It protects data and enables controlled access.|java
+
+47|(?i)(abstraction|java abstraction|what is abstraction)|Abstraction hides complex implementation details and shows only functionality. In Java, achieved through abstract classes and interfaces. It focuses on what an object does rather than how it does it.|java
+
+46|(?i)(interface|java interface|what is interface)|An interface in Java is a reference type that can contain only constants, method signatures, default methods, static methods, and nested types. It defines a contract that implementing classes must follow. Use 'implements' keyword.|java
+
+45|(?i)(abstract class|java abstract class|what is abstract class)|An abstract class cannot be instantiated and may contain abstract methods (without implementation). Subclasses must implement abstract methods. Use 'abstract' keyword. It's used when classes share code but shouldn't be instantiated directly.|java
+
+44|(?i)(string|java string|string class)|String in Java is a sequence of characters. Strings are immutable (cannot be changed after creation). Use String class for text manipulation: String name = "Hello"; String concatenation uses + operator or StringBuilder for efficiency.|java
+
+43|(?i)(array|java array|what is array)|An array in Java is a container object that holds a fixed number of values of a single type. Arrays are zero-indexed. Example: int[] numbers = new int[5]; numbers[0] = 10;|java
+
+42|(?i)(arraylist|java arraylist|what is arraylist)|ArrayList is a resizable array implementation in Java's Collections framework. Unlike arrays, it can grow dynamically. Example: ArrayList<String> list = new ArrayList<>(); list.add("Hello");|java
+
+41|(?i)(hashmap|java hashmap|what is hashmap)|HashMap is a Map implementation that stores key-value pairs. It uses hashing for fast lookups. Example: HashMap<String, Integer> map = new HashMap<>(); map.put("age", 25);|java
+
+40|(?i)(exception|java exception|what is exception)|An exception is an event that disrupts normal program flow. Java uses try-catch blocks for exception handling. Common exceptions: NullPointerException, ArrayIndexOutOfBoundsException, IOException. Use 'throws' and 'throw' keywords.|java
+
+39|(?i)(try catch|java try catch|exception handling)|try-catch blocks handle exceptions in Java. Code that might throw an exception goes in try block, handling code in catch block. Use finally block for cleanup code that always executes.|java
+
+38|(?i)(thread|java thread|multithreading)|A thread is the smallest unit of processing. Java supports multithreading through Thread class and Runnable interface. Enables concurrent execution of multiple tasks. Use synchronized keyword for thread safety.|java
+
+37|(?i)(collection|java collection|collections framework)|The Java Collections Framework provides classes and interfaces for storing and manipulating groups of objects. Includes List, Set, Map, Queue interfaces and implementations like ArrayList, HashSet, HashMap, LinkedList.|java
+
+36|(?i)(stream|java stream|stream api)|Java 8 Streams API enables functional-style operations on collections. Supports map, filter, reduce operations. Example: list.stream().filter(x -> x > 5).collect(Collectors.toList());|java
+
+35|(?i)(lambda|java lambda|lambda expression)|Lambda expressions in Java 8+ enable functional programming. Syntax: (parameters) -> expression. Example: (x, y) -> x + y. Used with functional interfaces like Predicate, Function, Consumer.|java
+
+34|(?i)(generics|java generics|what is generics)|Generics enable type-safe classes and interfaces. Use angle brackets <> to specify type parameters. Example: List<String> list = new ArrayList<>(); Prevents ClassCastException at runtime.|java
+
+33|(?i)(garbage collection|java gc|what is garbage collection)|Garbage Collection is Java's automatic memory management. The JVM automatically reclaims memory used by objects that are no longer reachable. Helps prevent memory leaks but doesn't eliminate them entirely.|java
+
+32|(?i)(spring|java spring|spring framework)|Spring is a popular Java framework for enterprise applications. Provides dependency injection, aspect-oriented programming, and comprehensive support for web development, data access, security, and more.|java
+
+31|(?i)(spring boot|java spring boot|what is spring boot)|Spring Boot simplifies Spring application development with auto-configuration, embedded servers, and starter dependencies. Enables rapid development of production-ready applications with minimal configuration.|java
+
+30|(?i)(maven|java maven|what is maven)|Maven is a build automation and dependency management tool for Java projects. Uses pom.xml for project configuration. Manages dependencies, builds, testing, and documentation. Coordinates with repositories like Maven Central.|java
+
+29|(?i)(gradle|java gradle|what is gradle)|Gradle is a modern build automation tool for Java and other languages. Uses Groovy or Kotlin DSL. Faster than Maven, more flexible, and supports incremental builds. Popular for Android and enterprise Java projects.|java
+
+28|(?i)(servlet|java servlet|what is servlet)|Servlets are Java programs that run on a web server. They handle HTTP requests and responses. Part of Java EE (now Jakarta EE). Foundation for Java web frameworks like Spring MVC.|java
+
+27|(?i)(jdbc|java jdbc|what is jdbc)|JDBC (Java Database Connectivity) is a Java API for connecting and executing queries on databases. Provides methods to query and update data in a database, and is oriented towards relational databases.|java
+
+26|(?i)(jpa|java jpa|what is jpa)|JPA (Java Persistence API) is a Java specification for object-relational mapping. It allows mapping Java objects to database tables. Hibernate is a popular JPA implementation. Simplifies database operations in Java applications.|java
+
+25|(?i)(hibernate|java hibernate|what is hibernate)|Hibernate is an ORM (Object-Relational Mapping) framework for Java. It maps Java classes to database tables and provides data query and retrieval facilities. Implements JPA specification and simplifies database operations.|java
+
+# Python Programming Questions
+24|(?i)(what is python|python definition|python language)|Python is a high-level, interpreted programming language known for its simplicity and readability. It supports multiple paradigms including procedural, object-oriented, and functional programming. Popular for web development, data science, AI, and automation.|python
+
+23|(?i)(python vs java|python or java|difference python java)|Python is interpreted, dynamically typed, and more concise. Java is compiled, statically typed, and more verbose. Python excels in data science and AI. Java excels in enterprise applications and Android development. Both are widely used and have strong ecosystems.|python
+
+22|(?i)(python list|list in python|what is list)|A list in Python is an ordered, mutable collection of items. Can contain different data types. Example: my_list = [1, "hello", 3.14]. Supports indexing, slicing, and methods like append(), remove(), sort().|python
+
+21|(?i)(python dictionary|dict in python|what is dictionary)|A dictionary in Python is an unordered collection of key-value pairs. Example: my_dict = {"name": "John", "age": 25}. Keys must be immutable. Provides fast lookups and is commonly used for data mapping.|python
+
+20|(?i)(python tuple|tuple in python|what is tuple)|A tuple in Python is an ordered, immutable collection of items. Created with parentheses: my_tuple = (1, 2, 3). Cannot be modified after creation. Used for fixed data sequences and as dictionary keys.|python
+
+19|(?i)(python set|set in python|what is set)|A set in Python is an unordered collection of unique items. Example: my_set = {1, 2, 3}. Automatically removes duplicates. Supports mathematical operations like union, intersection, difference. Useful for membership testing.|python
+
+18|(?i)(python function|def in python|how to define function)|Functions in Python are defined using 'def' keyword. Example: def greet(name): return f"Hello, {name}!". Python supports default arguments, keyword arguments, variable arguments (*args, **kwargs), and lambda functions.|python
+
+17|(?i)(python class|class in python|how to define class)|Classes in Python are defined using 'class' keyword. Example: class Dog: def __init__(self, name): self.name = name. Python supports inheritance, multiple inheritance, and polymorphism. Uses 'self' for instance methods.|python
+
+16|(?i)(python decorator|decorator in python|what is decorator)|Decorators in Python are functions that modify the behavior of other functions. Use @ symbol. Example: @staticmethod. Common decorators: @property, @classmethod, @staticmethod. Used for logging, timing, access control.|python
+
+15|(?i)(python generator|generator in python|yield keyword)|Generators in Python are functions that yield values one at a time using 'yield' keyword. Memory-efficient for large datasets. Example: def count(): n = 1; while True: yield n; n += 1. Used with for loops and comprehensions.|python
+
+14|(?i)(python list comprehension|list comprehension python)|List comprehensions provide concise syntax for creating lists. Example: squares = [x**2 for x in range(10)]. Can include conditions: evens = [x for x in range(10) if x % 2 == 0]. More readable and often faster than loops.|python
+
+13|(?i)(python virtual environment|venv|virtualenv)|Virtual environments in Python isolate project dependencies. Use 'python -m venv myenv' to create, 'source myenv/bin/activate' to activate. Prevents dependency conflicts between projects. Essential for Python development.|python
+
+12|(?i)(pip|python pip|what is pip)|pip is Python's package installer. Used to install and manage Python packages from PyPI. Commands: pip install package_name, pip list, pip uninstall package_name. Virtual environments recommended for managing project dependencies.|python
+
+11|(?i)(numpy|python numpy|what is numpy)|NumPy is a fundamental Python library for numerical computing. Provides support for large multi-dimensional arrays and matrices, along with mathematical functions. Foundation for data science libraries like pandas and scikit-learn.|python
+
+10|(?i)(pandas|python pandas|what is pandas)|Pandas is a Python library for data manipulation and analysis. Provides DataFrame and Series data structures for handling structured data. Essential for data science, offering tools for cleaning, transforming, and analyzing data.|python
+
+9|(?i)(flask|python flask|what is flask)|Flask is a lightweight Python web framework. Minimalist but extensible. Good for small to medium web applications and APIs. Simple to get started: from flask import Flask; app = Flask(__name__).|python
+
+8|(?i)(django|python django|what is django)|Django is a full-featured Python web framework. Follows MVC pattern (called MVT in Django). Includes ORM, admin interface, authentication, and many built-in features. Great for rapid development of complex web applications.|python
+
+7|(?i)(python exception handling|try except python|python error)|Python uses try-except blocks for exception handling. Example: try: result = 10/0 except ZeroDivisionError: print("Cannot divide by zero"). Can catch multiple exceptions and use else and finally blocks.|python
+
+6|(?i)(python file handling|file io python|read write file)|Python provides built-in functions for file operations. Example: with open('file.txt', 'r') as f: content = f.read(). Use 'r' for read, 'w' for write, 'a' for append. The 'with' statement ensures proper file closing.|python
+
+# Artificial Intelligence Questions
+5|(?i)(what is ai|artificial intelligence|ai definition)|Artificial Intelligence (AI) is the simulation of human intelligence in machines. Includes learning, reasoning, problem-solving, perception, and language understanding. Subfields include Machine Learning, Deep Learning, Natural Language Processing, and Computer Vision.|ai
+
+4|(?i)(machine learning|ml|what is machine learning)|Machine Learning is a subset of AI where systems learn from data without explicit programming. Types: Supervised Learning (labeled data), Unsupervised Learning (unlabeled data), Reinforcement Learning (reward-based). Used for predictions, classifications, and pattern recognition.|ai
+
+3|(?i)(deep learning|neural networks|what is deep learning)|Deep Learning is a subset of ML using multi-layered neural networks. Inspired by human brain structure. Excels at image recognition, NLP, and complex pattern recognition. Frameworks: TensorFlow, PyTorch, Keras. Requires large datasets and computational power.|ai
+
+2|(?i)(nlp|natural language processing|what is nlp)|Natural Language Processing (NLP) enables computers to understand, interpret, and generate human language. Applications: translation, sentiment analysis, chatbots, text summarization. Libraries: NLTK, spaCy, Transformers. Combines linguistics with ML and AI.|ai
+
+1|(?i)(computer vision|cv|what is computer vision)|Computer Vision enables computers to interpret and understand visual information from the world. Applications: image recognition, object detection, facial recognition, autonomous vehicles. Uses deep learning (CNNs) and traditional image processing techniques.|ai
+
+0|(?i)(supervised learning|what is supervised learning)|Supervised Learning uses labeled training data to learn patterns. Input-output pairs teach the model to predict outputs for new inputs. Algorithms: Linear Regression, Logistic Regression, Decision Trees, SVM, Neural Networks. Used for classification and regression tasks.|ai
+
+-1|(?i)(unsupervised learning|what is unsupervised learning)|Unsupervised Learning finds patterns in unlabeled data. No predefined outputs. Techniques: Clustering (K-means, Hierarchical), Dimensionality Reduction (PCA, t-SNE), Association Rules. Used for customer segmentation, anomaly detection, and data exploration.|ai
+
+-2|(?i)(reinforcement learning|rl|what is reinforcement learning)|Reinforcement Learning trains agents to make decisions through trial and error. Agents learn by receiving rewards or penalties for actions. Applications: game playing (AlphaGo), robotics, recommendation systems. Key concepts: states, actions, rewards, policies.|ai
+
+-3|(?i)(neural network|nn|what is neural network)|Neural Networks are computing systems inspired by biological brains. Consist of interconnected nodes (neurons) organized in layers. Input layer, hidden layers, output layer. Learn through backpropagation. Foundation for deep learning and AI applications.|ai
+
+-4|(?i)(cnn|convolutional neural network|what is cnn)|CNNs (Convolutional Neural Networks) are specialized for image processing. Use convolutional layers to detect features like edges, textures, shapes. Widely used in image classification, object detection, facial recognition. Key components: conv layers, pooling, fully connected layers.|ai
+
+-5|(?i)(rnn|recurrent neural network|what is rnn)|RNNs (Recurrent Neural Networks) process sequential data by maintaining internal state. Good for time series, text, speech. Variants: LSTM (Long Short-Term Memory), GRU (Gated Recurrent Unit) handle long-term dependencies better than basic RNNs.|ai
+
+-6|(?i)(transformer|attention mechanism|what is transformer)|Transformers are neural network architectures using attention mechanisms to process sequential data in parallel. Revolutionized NLP. Key innovation: self-attention allows focusing on relevant parts of input. Basis for models like GPT, BERT, T5.|ai
+
+-7|(?i)(tensorflow|what is tensorflow)|TensorFlow is an open-source ML framework developed by Google. Supports deep learning, ML, and numerical computation. Provides APIs for Python, C++, JavaScript. Used for building and deploying ML models at scale. Includes Keras high-level API.|ai
+
+-8|(?i)(pytorch|what is pytorch)|PyTorch is an open-source ML framework developed by Facebook. Known for dynamic computation graphs and Python-like syntax. Popular in research and production. Strong ecosystem for deep learning, computer vision, and NLP. Easier debugging than TensorFlow.|ai
+
+-9|(?i)(keras|what is keras)|Keras is a high-level neural networks API written in Python. Can run on top of TensorFlow, Theano, or CNTK. Provides simple, intuitive interface for building deep learning models. Good for rapid prototyping and beginners in deep learning.|ai
+
+-10|(?i)(overfitting|what is overfitting)|Overfitting occurs when a model learns training data too well, including noise, and performs poorly on new data. Solutions: more training data, regularization (L1/L2), dropout, early stopping, cross-validation. Balance between bias and variance is key.|ai
+
+-11|(?i)(underfitting|what is underfitting)|Underfitting occurs when a model is too simple to capture patterns in data. Performs poorly on both training and test data. Solutions: increase model complexity, add features, reduce regularization, train longer. Opposite of overfitting.|ai
+
+-12|(?i)(bias variance tradeoff|what is bias variance)|Bias-Variance Tradeoff is the balance between model simplicity (bias) and sensitivity to training data (variance). High bias = underfitting, high variance = overfitting. Goal: find sweet spot for optimal generalization to new data.|ai
+
+-13|(?i)(cross validation|what is cross validation)|Cross-validation evaluates ML models by splitting data into multiple subsets. Common method: k-fold cross-validation divides data into k parts, trains on k-1, tests on remaining. Provides more reliable performance estimates than single train-test split.|ai
+
+-14|(?i)(gradient descent|what is gradient descent)|Gradient Descent is an optimization algorithm for training ML models. Iteratively adjusts parameters to minimize loss function. Variants: Batch GD, Stochastic GD, Mini-batch GD. Learning rate controls step size. Foundation for training neural networks.|ai
+
+-15|(?i)(backpropagation|what is backpropagation)|Backpropagation is the algorithm for training neural networks. Calculates gradients of loss function with respect to each weight using chain rule. Enables efficient learning in deep networks. Computes error backwards from output to input layers.|ai
+
+# Computer Science Fundamentals
+-16|(?i)(algorithm|what is algorithm)|An algorithm is a step-by-step procedure for solving a problem. Key properties: finiteness, definiteness, input, output, effectiveness. Measured by time complexity (speed) and space complexity (memory). Foundation of computer science and programming.|cs
+
+-17|(?i)(time complexity|big o|what is time complexity)|Time complexity measures how algorithm runtime grows with input size. Expressed using Big O notation: O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n²) quadratic. Helps predict performance and choose efficient algorithms.|cs
+
+-18|(?i)(space complexity|what is space complexity)|Space complexity measures memory usage of an algorithm as input size grows. Also expressed in Big O notation. Important for memory-constrained environments. Trade-off often exists between time and space complexity.|cs
+
+-19|(?i)(data structure|what is data structure)|Data structures organize and store data efficiently. Common types: Arrays, Linked Lists, Stacks, Queues, Trees, Graphs, Hash Tables. Choice affects algorithm efficiency. Critical for solving complex problems and optimizing performance.|cs
+
+-20|(?i)(linked list|what is linked list)|A linked list is a linear data structure where elements (nodes) are stored in separate memory locations linked by pointers. Types: singly linked, doubly linked, circular. Advantages: dynamic size, efficient insertion/deletion. Disadvantages: no random access, extra memory for pointers.|cs
+
+-21|(?i)(stack|what is stack data structure)|A stack is a LIFO (Last In, First Out) data structure. Operations: push (add), pop (remove), peek (view top). Applications: function call stacks, undo mechanisms, expression evaluation. Implemented using arrays or linked lists.|cs
+
+-22|(?i)(queue|what is queue data structure)|A queue is a FIFO (First In, First Out) data structure. Operations: enqueue (add), dequeue (remove), front (view first). Applications: task scheduling, breadth-first search, buffering. Types: simple queue, circular queue, priority queue.|cs
+
+-23|(?i)(tree|what is tree data structure)|A tree is a hierarchical data structure with nodes connected by edges. Has a root node, branches, and leaves. Types: Binary Tree, BST, AVL Tree, Red-Black Tree. Applications: file systems, DOM, decision trees, hierarchical data representation.|cs
+
+-24|(?i)(binary tree|what is binary tree)|A binary tree is a tree where each node has at most two children (left and right). Full binary tree: every node has 0 or 2 children. Complete binary tree: all levels filled except possibly last. Perfect binary tree: all internal nodes have 2 children, all leaves at same level.|cs
+
+-25|(?i)(binary search tree|bst|what is bst)|A Binary Search Tree (BST) is a binary tree where left child < parent < right child. Enables efficient search, insert, delete operations (O(log n) average, O(n) worst). Balanced BSTs (AVL, Red-Black) maintain O(log n) operations.|cs
+
+-26|(?i)(graph|what is graph data structure)|A graph is a data structure with vertices (nodes) connected by edges. Types: directed/undirected, weighted/unweighted. Representations: adjacency matrix, adjacency list. Applications: social networks, maps, routing, recommendation systems.|cs
+
+-27|(?i)(sorting algorithm|what is sorting|sorting algorithms)|Sorting algorithms arrange elements in order. Common types: Bubble Sort (O(n²)), Selection Sort (O(n²)), Insertion Sort (O(n²)), Merge Sort (O(n log n)), Quick Sort (O(n log n) average), Heap Sort (O(n log n)). Choice depends on data size and characteristics.|cs
+
+-28|(?i)(search algorithm|what is searching|search algorithms)|Search algorithms find specific elements in data structures. Linear Search: O(n) checks each element. Binary Search: O(log n) on sorted arrays. Depth-First Search (DFS) and Breadth-First Search (BFS) for graphs and trees.|cs
+
+-29|(?i)(binary search|what is binary search)|Binary Search efficiently finds elements in sorted arrays. Repeatedly divides search interval in half. Time complexity: O(log n). Requires sorted data. Algorithm: compare middle element, eliminate half, repeat. Much faster than linear search for large datasets.|cs
+
+-30|(?i)(recursion|what is recursion)|Recursion is a technique where a function calls itself to solve smaller instances of the same problem. Requires base case to stop. Examples: factorial, Fibonacci, tree traversal. Can be elegant but may cause stack overflow if not careful.|cs
+
+-31|(?i)(dynamic programming|dp|what is dynamic programming)|Dynamic Programming solves complex problems by breaking them into simpler subproblems. Stores results of subproblems to avoid redundant computation (memoization). Used for optimization problems: knapsack, shortest paths, sequence alignment.|cs
+
+-32|(?i)(greedy algorithm|what is greedy algorithm)|Greedy algorithms make locally optimal choices at each step hoping for global optimum. Fast and simple but may not always find optimal solution. Examples: Dijkstra's algorithm, Kruskal's algorithm, Huffman coding. Works well for certain problem types.|cs
+
+-33|(?i)(hash table|hash map|what is hash table)|A hash table stores key-value pairs using a hash function to compute index. Provides average O(1) insert, delete, lookup. Handles collisions via chaining or open addressing. Used for caching, indexing, symbol tables. Trade-off: space for speed.|cs
+
+-34|(?i)(heap|what is heap data structure)|A heap is a specialized tree-based data structure satisfying heap property. Max-heap: parent >= children. Min-heap: parent <= children. Implemented as array. Applications: priority queues, heap sort, finding kth largest/smallest element. Operations: insert, extract min/max in O(log n).|cs
+
+-35|(?i)(binary search tree|bst|what is binary search tree)|A Binary Search Tree (BST) is a binary tree where left child < parent < right child. Enables efficient search, insert, delete operations. Balanced BSTs (AVL, Red-Black) maintain O(log n) operations. Used for implementing sets, maps, and databases.|cs
+
+-36|(?i)(graph traversal|dfs bfs|what is graph traversal)|Graph traversal visits all vertices/edges in a graph. DFS (Depth-First Search) explores deep before wide using stack/recursion. BFS (Breadth-First Search) explores wide before deep using queue. Applications: pathfinding, connectivity, topological sorting.|cs
+
+-37|(?i)(dijkstra|dijkstra algorithm|shortest path)|Dijkstra's algorithm finds shortest paths from source node to all other nodes in weighted graphs. Uses greedy approach with priority queue. Time complexity: O((V+E) log V) with binary heap. Cannot handle negative weights. Used in GPS, network routing.|cs
+
+-38|(?i)(bitwise operation|bitwise operator|what is bitwise)|Bitwise operations manipulate individual bits in integers. Operators: AND (&), OR (|), XOR (^), NOT (~), left shift (<<), right shift (>>). Used for low-level programming, optimization, flags, encryption. Essential for systems programming and embedded systems.|cs
+
+# Software Engineering
+-39|(?i)(software engineering|what is software engineering)|Software Engineering is the systematic application of engineering approaches to software development. Includes requirements analysis, design, implementation, testing, maintenance, and project management. Focuses on quality, reliability, and scalability of software systems.|se
+
+-40|(?i)(sdlc|software development life cycle|what is sdlc)|SDLC is the process used by software industry to design, develop, and test software. Phases: Requirements, Design, Implementation, Testing, Deployment, Maintenance. Models: Waterfall, Agile, Scrum, DevOps. Ensures structured and controlled development process.|se
+
+-41|(?i)(agile|agile methodology|what is agile)|Agile is an iterative software development methodology emphasizing flexibility, customer collaboration, and rapid delivery. Values: individuals and interactions, working software, customer collaboration, responding to change. Frameworks: Scrum, Kanban, XP.|se
+
+-42|(?i)(scrum|scrum methodology|what is scrum)|Scrum is an Agile framework for project management. Uses sprints (1-4 weeks), daily stand-ups, sprint planning, retrospectives. Roles: Product Owner, Scrum Master, Development Team. Artifacts: Product Backlog, Sprint Backlog, Increment.|se
+
+-43|(?i)(kanban|kanban methodology|what is kanban)|Kanban is an Agile methodology focusing on continuous delivery and visual workflow. Uses boards with columns (To Do, In Progress, Done). Limits work in progress (WIP). Emphasizes flow, visualization, and continuous improvement. No fixed iterations like Scrum.|se
+
+-44|(?i)(waterfall|waterfall model|what is waterfall)|Waterfall is a sequential SDLC model: Requirements → Design → Implementation → Testing → Deployment → Maintenance. Each phase must complete before next begins. Structured but inflexible. Good for well-defined requirements but not for changing needs.|se
+
+-45|(?i)(devops|what is devops)|DevOps combines Development (Dev) and Operations (Ops) to shorten development lifecycle and deliver high-quality software. Practices: CI/CD, automation, monitoring, collaboration. Tools: Docker, Kubernetes, Jenkins, Git. Improves deployment frequency and reliability.|se
+
+-46|(?i)(ci cd|continuous integration continuous deployment|what is cicd)|CI/CD automates software delivery. CI (Continuous Integration): frequently merge code changes, run tests. CD (Continuous Deployment): automatically deploy to production. Benefits: faster releases, fewer bugs, better collaboration. Tools: Jenkins, GitHub Actions, GitLab CI.|se
+
+-47|(?i)(version control|git|what is version control)|Version control systems track changes to code over time. Git is most popular: distributed, branching, merging. Commands: git commit, git push, git pull, git branch. Platforms: GitHub, GitLab, Bitbucket. Essential for collaboration and code history.|se
+
+-48|(?i)(git|git commands|how to use git)|Git is a distributed version control system. Key commands: git init (start repo), git add (stage), git commit (save), git push (upload), git pull (download), git branch (create branch), git merge (combine), git clone (copy). Enables collaboration and code management.|se
+
+-49|(?i)(code review|what is code review)|Code review is systematic examination of source code to find bugs, improve quality, and share knowledge. Benefits: fewer bugs, better code quality, team learning, knowledge sharing. Tools: GitHub PRs, GitLab MRs, Gerrit. Essential practice in professional development.|se
+
+-50|(?i)(testing|software testing|what is testing)|Software testing verifies software meets requirements and is bug-free. Types: Unit Testing (individual components), Integration Testing (combined components), System Testing (entire system), Acceptance Testing (user requirements). Automation: Selenium, JUnit, pytest.|se
+
+-51|(?i)(unit testing|what is unit testing)|Unit testing tests individual components/functions in isolation. Uses test frameworks (JUnit, pytest, Jest). Benefits: catch bugs early, documentation, refactoring safety. Best practice: write tests alongside code. Essential for TDD (Test-Driven Development).|se
+
+-52|(?i)(integration testing|what is integration testing)|Integration testing tests how different modules/components work together. Identifies interface issues between components. Types: Big Bang (all at once), Top-Down, Bottom-Up. Uses test doubles (mocks, stubs) to isolate dependencies.|se
+
+-53|(?i)(tdd|test driven development|what is tdd)|Test-Driven Development (TDD) is a development process where tests are written before code. Cycle: Red (write failing test), Green (write minimal code to pass), Refactor (improve code). Benefits: better design, fewer bugs, living documentation. Popular in Agile development.|se
+
+-54|(?i)(refactoring|what is refactoring)|Refactoring improves code structure without changing functionality. Goals: readability, maintainability, performance. Techniques: extract method, rename variable, remove duplication. Essential for long-term code health. Should be done with tests to ensure behavior unchanged.|se
+
+-55|(?i)(design pattern|what is design pattern)|Design patterns are reusable solutions to common software design problems. Categories: Creational (Factory, Singleton, Builder), Structural (Adapter, Decorator, Proxy), Behavioral (Observer, Strategy, Command). Improve code reusability and maintainability.|se
+
+-56|(?i)(solid principles|what is solid)|SOLID is a set of design principles for OOP: S - Single Responsibility (one reason to change), O - Open/Closed (open for extension, closed for modification), L - Liskov Substitution (subtypes must be substitutable), I - Interface Segregation (small, specific interfaces), D - Dependency Inversion (depend on abstractions).|se
+
+-57|(?i)(single responsibility principle|srp|what is srp)|Single Responsibility Principle (SRP) states a class should have one reason to change. Each class should have one job. Benefits: easier maintenance, testing, and understanding. Violations lead to god objects that are hard to maintain and test.|se
+
+-58|(?i)(dry|don't repeat yourself|what is dry)|DRY (Don't Repeat Yourself) principle avoids code duplication. Duplicate code leads to maintenance issues - changes must be made in multiple places. Solution: extract common code into functions, classes, or modules. Improves maintainability and reduces bugs.|se
+
+-59|(?i)(kiss|keep it simple stupid|what is kiss)|KISS (Keep It Simple, Stupid) principle advocates simplicity. Simple solutions are easier to understand, maintain, and debug. Avoid over-engineering. Premature optimization and unnecessary complexity make code harder to work with. Simple is often better.|se
+
+-60|(?i)(clean code|what is clean code)|Clean code is readable, maintainable, and simple. Characteristics: meaningful names, small functions, single responsibility, minimal comments (code should be self-documenting), consistent formatting. Benefits: easier onboarding, fewer bugs, faster development. Books: Clean Code by Robert Martin.|se
+
+-61|(?i)(technical debt|what is technical debt)|Technical debt is the implied cost of future reworking when choosing easy/fast solutions now instead of better approaches that would take longer. Like financial debt, it accumulates interest. Must be managed and paid down through refactoring to maintain code quality.|se
+
+# Hobbies and Interests
+30|(?i)(reading|books|what do you read|favorite book)|Reading is a wonderful hobby that expands knowledge and imagination. Popular genres include fiction, non-fiction, mystery, sci-fi, romance, and self-help. Reading improves vocabulary, concentration, and empathy. What genre interests you, {name}?|hobbies
+
+29|(?i)(sports|exercise|fitness|working out)|Sports and fitness are great for physical and mental health. Popular sports include football, basketball, tennis, swimming, running, and cycling. Regular exercise improves mood, energy levels, and overall well-being. What sports do you enjoy, {name}?|hobbies
+
+28|(?i)(music|playing music|listening to music|musical instrument)|Music is a universal hobby that brings joy and relaxation. You can learn instruments like guitar, piano, drums, or violin. Listening to music reduces stress and improves mood. What kind of music do you like, {name}?|hobbies
+
+27|(?i)(gaming|video games|gaming hobby)|Gaming is a popular hobby that offers entertainment, challenge, and social connection. Types include PC gaming, console gaming, mobile games, and tabletop games. Gaming can improve problem-solving skills and hand-eye coordination. What games do you enjoy, {name}?|hobbies
+
+26|(?i)(cooking|baking|recipes|cooking hobby)|Cooking is a rewarding hobby that lets you create delicious meals and experiment with flavors. You can learn various cuisines, baking techniques, and healthy recipes. Cooking at home is often healthier and cheaper than eating out. What dishes do you like to cook, {name}?|hobbies
+
+25|(?i)(gardening|plants|growing plants|gardening hobby)|Gardening connects you with nature and can be very therapeutic. You can grow flowers, vegetables, herbs, or houseplants. It improves mental health, provides fresh produce, and beautifies your space. What plants interest you, {name}?|hobbies
+
+24|(?i)(photography|taking photos|photography hobby)|Photography captures moments and expresses creativity. You can specialize in landscape, portrait, street, wildlife, or macro photography. It encourages you to explore and appreciate the world around you. What subjects do you like to photograph, {name}?|hobbies
+
+23|(?i)(travel|traveling|travel hobby|explore places)|Traveling broadens your perspective and creates lasting memories. You can explore different cultures, cuisines, landscapes, and historical sites. It's educational and enriching. Where would you like to travel, {name}?|hobbies
+
+22|(?i)(painting|drawing|art|artistic hobby)|Painting and drawing are creative outlets for self-expression. Mediums include watercolor, oil, acrylic, pencil, charcoal, and digital art. Art reduces stress and improves focus. What art style interests you, {name}?|hobbies
+
+21|(?i)(writing|creative writing|writing hobby|journaling)|Writing is a powerful hobby for self-expression and reflection. You can write stories, poems, journals, blogs, or scripts. It improves communication skills and emotional intelligence. What do you like to write about, {name}?|hobbies
+
+20|(?i)(fishing|fishing hobby|angling)|Fishing is a relaxing outdoor hobby that teaches patience. You can fish in freshwater (lakes, rivers) or saltwater (oceans, seas). It's a great way to connect with nature and enjoy peaceful moments. What type of fishing do you prefer, {name}?|hobbies
+
+19|(?i)(hiking|walking|nature walks|hiking hobby)|Hiking is excellent exercise that lets you explore nature. Trails range from easy walks to challenging mountain climbs. It improves cardiovascular health and reduces stress. What trails have you explored, {name}?|hobbies
+
+18|(?i)(swimming|swimming hobby|water sports)|Swimming is a full-body workout that's gentle on joints. You can swim in pools, lakes, or oceans. It builds endurance, strength, and cardiovascular fitness. Do you prefer indoor or outdoor swimming, {name}?|hobbies
+
+17|(?i)(cycling|biking|cycling hobby|riding bike)|Cycling is great exercise and eco-friendly transportation. You can road bike, mountain bike, or cycle for leisure. It improves leg strength, cardiovascular health, and reduces carbon footprint. Do you enjoy cycling, {name}?|hobbies
+
+16|(?i)(knitting|crochet|knitting hobby|crochet hobby)|Knitting and crocheting are relaxing crafts that create useful items. You can make scarves, blankets, sweaters, and more. These hobbies improve focus, reduce anxiety, and result in beautiful handmade products. What do you like to create, {name}?|hobbies
+
+15|(?i)(bird watching|birding|birds|bird watching hobby)|Bird watching connects you with nature and wildlife. You can observe local birds or travel to see rare species. It requires patience and sharp observation skills. What birds have you spotted, {name}?|hobbies
+
+14|(?i)(collecting|collections|collecting hobby)|Collecting is a fascinating hobby that can focus on almost anything: stamps, coins, books, vinyl records, antiques, or memorabilia. It teaches research, organization, and can become valuable over time. What do you collect, {name}?|hobbies
+
+13|(?i)(diy|do it yourself|crafts|diy hobby)|DIY and crafts let you create and fix things yourself. Projects include woodworking, home improvement, upcycling, and handmade crafts. It saves money, builds skills, and gives satisfaction. What DIY projects interest you, {name}?|hobbies
+
+12|(?i)(yoga|meditation|mindfulness|yoga hobby)|Yoga and meditation promote physical and mental well-being. Yoga improves flexibility, strength, and balance. Meditation reduces stress and improves focus. Both practices enhance overall health and inner peace. Do you practice yoga or meditation, {name}?|hobbies
+
+11|(?i)(dancing|dance hobby|learn to dance)|Dancing is a fun way to express yourself and stay fit. Styles include ballet, hip-hop, salsa, ballroom, and contemporary. It improves coordination, rhythm, and mood. What dance style interests you, {name}?|hobbies
+
+10|(?i)(what are your hobbies|tell me about hobbies|hobby suggestions)|Popular hobbies include reading, sports, music, gaming, cooking, gardening, photography, traveling, art, writing, fishing, hiking, swimming, cycling, knitting, bird watching, collecting, DIY crafts, yoga, and dancing. The best hobby is one that brings you joy and fits your lifestyle. What sounds interesting to you, {name}?|hobbies
+
+-62|(?i)(microservices|what is microservices)|Microservices architecture structures applications as small, independent services. Each service runs in its own process, communicates via APIs. Benefits: scalability, flexibility, independent deployment. Challenges: complexity, distributed systems issues. Alternative: monolithic architecture.|se
+
+-63|(?i)(monolith|monolithic architecture|what is monolith)|Monolithic architecture builds applications as single, unified unit. All functionality in one codebase, deployed together. Simpler to develop initially but harder to scale and maintain as it grows. Microservices are the alternative for large, complex applications.|se
+
+-64|(?i)(api|application programming interface|what is api)|API (Application Programming Interface) defines how software components interact. Web APIs use HTTP (REST, GraphQL). Types: REST (stateless, resource-based), GraphQL (query language), SOAP (protocol-based). Enable communication between different systems and services.|se
+
+-65|(?i)(rest api|restful api|what is rest api)|REST (Representational State Transfer) is an architectural style for web APIs. Uses HTTP methods (GET, POST, PUT, DELETE), stateless, resource-based. Data formats: JSON, XML. Principles: uniform interface, stateless, cacheable, layered system. Most common API style today.|se
+
+-66|(?i)(json|what is json)|JSON (JavaScript Object Notation) is a lightweight data interchange format. Easy for humans to read, easy for machines to parse. Structure: objects with key-value pairs, arrays. Example: {"name": "John", "age": 25}. Widely used in web APIs and configuration files.|se
+
+-67|(?i)(xml|what is xml)|XML (Extensible Markup Language) is a markup language for storing and transporting data. Hierarchical structure with tags. More verbose than JSON but supports schemas and validation. Used in configuration, SOAP APIs, document formats. Example: <person><name>John</name></person>.|se
+
+-68|(?i)(database|what is database|db)|A database is an organized collection of data, stored and accessed electronically. Types: Relational (SQL), NoSQL (document, key-value, graph). Enables efficient data storage, retrieval, and management. Essential for most applications to persist data.|se
+
+-69|(?i)(sql|structured query language|what is sql)|SQL (Structured Query Language) is used for managing relational databases. Commands: SELECT (query), INSERT (add), UPDATE (modify), DELETE (remove), CREATE (create tables). Examples: SELECT * FROM users WHERE age > 18. Standard for relational databases like MySQL, PostgreSQL.|se
+
+-70|(?i)(nosql|what is nosql|not only sql)|NoSQL databases provide flexible schemas for unstructured and semi-structured data. Types: Document (MongoDB), Key-Value (Redis), Column-family (Cassandra), Graph (Neo4j). Benefits: scalability, flexibility, performance for specific use cases. Complement SQL databases.|se
+
+-71|(?i)(mysql|what is mysql)|MySQL is a popular open-source relational database management system. Uses SQL for queries. Known for reliability, performance, and ease of use. Widely used in web applications. Features: ACID compliance, replication, clustering. Part of LAMP stack (Linux, Apache, MySQL, PHP).|se
+
+-72|(?i)(postgresql|what is postgresql)|PostgreSQL is an advanced open-source relational database. Known for robustness, feature completeness, and standards compliance. Supports advanced data types (JSON, XML), full-text search, and extensions. Strong choice for complex applications requiring reliability and features.|se
+
+-73|(?i)(mongodb|what is mongodb)|MongoDB is a popular NoSQL document database. Stores data in JSON-like documents. Flexible schema, horizontal scaling, rich query language. Good for content management, real-time apps, big data. Features: indexing, aggregation, replication, sharding.|se
+
+-74|(?i)(redis|what is redis)|Redis is an in-memory data structure store used as database, cache, and message broker. Supports strings, hashes, lists, sets, sorted sets. Extremely fast (in-memory). Used for caching, session storage, real-time analytics. Supports persistence and replication.|se
+
+-75|(?i)(docker|what is docker)|Docker is a platform for containerizing applications. Containers package applications with dependencies into portable units. Ensures consistency across environments. Commands: docker build, docker run, docker compose. Revolutionized deployment and DevOps practices.|se
+
+-76|(?i)(kubernetes|k8s|what is kubernetes)|Kubernetes (K8s) is an open-source container orchestration platform. Manages containerized applications across multiple hosts. Features: auto-scaling, load balancing, self-healing, rolling updates. Industry standard for container orchestration in production environments.|se
+
+-77|(?i)(cloud computing|what is cloud computing)|Cloud computing delivers computing services over the internet. Types: IaaS (infrastructure), PaaS (platform), SaaS (software). Providers: AWS, Azure, Google Cloud. Benefits: scalability, cost-efficiency, accessibility. Enables on-demand resources without upfront investment.|se
+
+-78|(?i)(aws|amazon web services|what is aws)|AWS (Amazon Web Services) is the leading cloud computing platform. Services: EC2 (compute), S3 (storage), RDS (databases), Lambda (serverless). Pay-as-you-go pricing. Comprehensive suite of services for all computing needs. Market leader in cloud infrastructure.|se
+
+-79|(?i)(azure|what is azure)|Microsoft Azure is a cloud computing platform by Microsoft. Services: Virtual Machines, App Service, Azure SQL, Functions. Integrates well with Microsoft products. Strong in enterprise environments. Competes with AWS and Google Cloud for cloud market share.|se
+
+-80|(?i)(google cloud|gcp|what is google cloud)|Google Cloud Platform (GCP) is Google's cloud computing services. Services: Compute Engine, Cloud Storage, BigQuery, Kubernetes Engine. Strong in data analytics and ML. Leverages Google's infrastructure expertise. Growing rapidly in enterprise adoption.|se
+
+# General Programming
+-81|(?i)(what is programming|programming definition|what is coding)|Programming is the process of creating instructions for computers to execute. Involves writing code in programming languages, testing, debugging, and maintaining software. Requires logical thinking, problem-solving, and attention to detail. Foundation of all software development.|programming
+
+-82|(?i)(how to learn programming|learn programming|programming tips)|To learn programming: 1) Choose a language (Python for beginners), 2) Practice daily, 3) Build projects, 4) Read others' code, 5) Learn data structures and algorithms, 6) Use version control, 7) Join communities. Consistency and practice are key to improvement.|programming
+
+-83|(?i)(best programming language|which programming language|programming language comparison)|Best language depends on use case: Python - data science/AI, JavaScript - web development, Java - enterprise/Android, C++ - systems/performance, Go - cloud/concurrency. Start with Python for ease, then specialize based on interests.|programming
+
+-84|(?i)(debugging|what is debugging|how to debug)|Debugging is finding and fixing errors in code. Techniques: print statements, debuggers (breakpoints, step-through), logging, unit tests. Tips: reproduce the bug, isolate the issue, fix one thing at a time, verify the fix. Essential skill for all programmers.|programming
+
+-85|(?i)(variable|what is variable|programming variable)|A variable is a named storage location in memory that holds a value. Can be reassigned (in most languages). Types: integers, strings, booleans, floats. Naming conventions: descriptive, camelCase or snake_case. Fundamental building block of programming.|programming
+
+-86|(?i)(function|what is function|programming function)|A function is a reusable block of code that performs a specific task. Takes inputs (parameters), returns output. Benefits: code reuse, organization, testing. Types: built-in functions, user-defined functions, anonymous functions (lambdas). Essential for structured programming.|programming
+
+-87|(?i)(loop|what is loop|programming loop)|Loops repeat code execution. Types: for loops (known iterations), while loops (condition-based), do-while loops. Used for iterating over collections, processing data, repetitive tasks. Control statements: break (exit), continue (skip iteration). Fundamental programming construct.|programming
+
+-88|(?i)(conditional|if else|what is conditional)|Conditionals execute code based on conditions. Types: if, if-else, if-else-if, switch/case. Use comparison operators (==, !=, <, >) and logical operators (&&, ||, !). Enables decision-making in programs. Essential for program flow control.|programming
+
+-89|(?i)(array|what is array|programming array)|An array is a collection of elements of the same type stored in contiguous memory. Indexed starting at 0. Fixed size in most languages. Operations: access by index, iteration, search. Foundation for more complex data structures. Essential for data storage and manipulation.|programming
+
+-90|(?i)(string|what is string|programming string)|A string is a sequence of characters. Used for text manipulation. Operations: concatenation, substring, search, replace. Can be immutable (Java, Python) or mutable (C++). Essential for user input/output, text processing, and data formatting.|programming
+
+-91|(?i)(boolean|what is boolean|programming boolean)|A boolean is a data type with two possible values: true or false. Used in conditional logic and comparisons. Operators: AND (&&), OR (||), NOT (!). Foundation of decision-making in programming. Named after George Boole who developed Boolean algebra.|programming
+
+-92|(?i)(null|what is null|null pointer)|Null represents absence of a value or reference. Can cause errors if not handled (NullPointerException in Java). Languages handle differently: None in Python, null in Java/JavaScript, undefined in JavaScript. Requires careful checking to avoid runtime errors.|programming
+
+-93|(?i)(type system|static dynamic typing|strong weak typing)|Static typing: types checked at compile time (Java, C++). Dynamic typing: types checked at runtime (Python, JavaScript). Strong typing: strict type rules (Python, Java). Weak typing: implicit type conversion (JavaScript). Affects error detection and flexibility.|programming
+
+-94|(?i)(compiler|what is compiler|interpreter)|A compiler translates source code to machine code before execution (C++, Java). An interpreter executes source code line-by-line (Python, JavaScript). Some languages use both (Java compiles to bytecode, interpreted by JVM). Affects performance and development workflow.|programming
+
+-95|(?i)(api call|how to call api|rest api call)|Making API calls involves sending HTTP requests to endpoints. Methods: GET (retrieve), POST (create), PUT (update), DELETE (remove). Use libraries: requests (Python), fetch/axios (JavaScript), HttpClient (Java). Handle responses, errors, and authentication.|programming
+
+-96|(?i)(http|what is http|https)|HTTP (Hypertext Transfer Protocol) is the foundation of web communication. HTTPS is encrypted HTTP for security. Methods: GET, POST, PUT, DELETE, PATCH. Status codes: 200 (success), 404 (not found), 500 (server error). Essential for web development and APIs.|programming
+
+-97|(?i)(web development|what is web development)|Web development creates websites and web applications. Frontend: HTML (structure), CSS (styling), JavaScript (interactivity). Backend: servers, databases, APIs. Full-stack: both frontend and backend. Frameworks: React, Angular, Vue (frontend); Django, Spring, Express (backend).|programming
+
+-98|(?i)(html|what is html)|HTML (HyperText Markup Language) structures web content. Uses tags to define elements: <h1> headings, <p> paragraphs, <div> containers, <a> links. Not a programming language but markup. Foundation of all web pages. Works with CSS and JavaScript for complete web pages.|programming
+
+-99|(?i)(css|what is css)|CSS (Cascading Style Sheets) styles HTML elements. Controls layout, colors, fonts, responsiveness. Selectors target elements: .class, #id, element. Properties: color, margin, padding, display. Essential for web design and user experience. Frameworks: Bootstrap, Tailwind.|programming
+
+-100|(?i)(javascript|what is javascript|js)|JavaScript is a scripting language for web interactivity. Runs in browsers (client-side) and servers (Node.js). Features: dynamic typing, first-class functions, event-driven. Essential for frontend development. Frameworks: React, Angular, Vue, Node.js. Most popular language by usage.|programming

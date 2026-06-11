@@ -1,0 +1,66 @@
+@startuml Rule-Based-Chatbot-Sequence-Diagram
+
+skinparam backgroundColor #1E1E24
+skinparam sequence {
+  ArrowColor #6366F1
+  LifeLineBorderColor #6366F1
+  ParticipantBorderColor #6366F1
+  ParticipantBackgroundColor #282830
+  ParticipantFontColor #F0F0F5
+}
+
+actor User
+participant "ChatFrame" as GUI
+participant "ChatBot" as Bot
+participant "SentimentAnalyzer" as SA
+participant "RuleEngine" as RE
+participant "ResponseGenerator" as RG
+participant "ChatHistory" as CH
+
+== Application Startup ==
+User -> GUI: Launch application
+GUI -> Bot: getWelcomeMessage()
+Bot -> RG: getWelcomeMessage(user)
+RG --> Bot: personalized welcome
+Bot -> CH: addBotMessage(welcome)
+Bot --> GUI: welcome text
+GUI -> User: Display welcome bubble
+
+== User Sends Message ==
+User -> GUI: Type message + Send
+GUI -> GUI: Display user bubble
+GUI -> GUI: Show typing indicator
+GUI -> Bot: processInput(text)
+Bot -> SA: analyze(text)
+SA --> Bot: Sentiment
+Bot -> Bot: handleNameRecognition(text)
+alt Name detected
+  Bot -> RG: personalize(name response)
+  RG --> Bot: response
+else Rule matching
+  Bot -> RE: findMatchingRule(text)
+  RE --> Bot: Optional<Rule>
+  alt Rule found
+    Bot -> RG: personalize(rule.response)
+    RG --> Bot: response
+  else No rule
+    Bot -> RG: getUnknownResponse()
+    RG --> Bot: fallback response
+  end
+  Bot -> RG: applySentiment(response, sentiment)
+  RG --> Bot: final response
+end
+Bot -> CH: recordExchange(user, bot)
+Bot --> GUI: bot response
+GUI -> GUI: Hide typing indicator
+GUI -> User: Display bot bubble
+
+== Save Conversation ==
+User -> GUI: Click Save
+GUI -> Bot: getChatHistory()
+Bot --> GUI: ChatHistory
+GUI -> "FileManager" as FM: saveChatHistory(history)
+FM --> GUI: saved file path
+GUI -> User: Show confirmation dialog
+
+@enduml

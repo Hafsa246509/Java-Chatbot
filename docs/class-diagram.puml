@@ -1,0 +1,151 @@
+@startuml Rule-Based-Chatbot-Class-Diagram
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #1E1E24
+skinparam class {
+  BackgroundColor #282830
+  BorderColor #6366F1
+  FontColor #F0F0F5
+  ArrowColor #6366F1
+}
+
+package "com.chatbot" {
+  interface Responder {
+    +generateResponse(input: String): String
+    +generateResponse(input: String, sentiment: Sentiment): String
+    +canHandle(input: String): boolean
+  }
+
+  abstract class AbstractBot {
+    #chatHistory: ChatHistory
+    #user: User
+    #stats: ConversationStats
+    #responseGenerator: ResponseGenerator
+    +{abstract} processInput(input: String): String
+    +{abstract} getBotName(): String
+    #handleNameRecognition(input: String): String
+    #recordExchange(...)
+    +getChatHistory(): ChatHistory
+    +resetConversation(): void
+  }
+
+  class ChatBot {
+    -ruleEngine: RuleEngine
+    +processInput(input: String): String
+    +generateResponse(...): String
+    +canHandle(input: String): boolean
+    +getWelcomeMessage(): String
+  }
+
+  class RuleEngine {
+    -rules: List<Rule>
+    +loadRulesFromResource(path: String): void
+    +findMatchingRule(input: String): Optional<Rule>
+  }
+
+  class Rule {
+    -priority: int
+    -pattern: Pattern
+    -response: String
+    -category: String
+    +matches(input: String): boolean
+  }
+
+  class Message {
+    -content: String
+    -type: MessageType
+    -timestamp: LocalDateTime
+    -senderName: String
+  }
+
+  class ChatHistory {
+    -messages: List<Message>
+    +addMessage(message: Message): void
+    +getMessages(): List<Message>
+    +clear(): void
+    +toExportLines(): List<String>
+  }
+
+  class User {
+    -name: String
+    -defaultName: String
+    +tryRecognizeName(input: String): boolean
+    +getDisplayName(): String
+  }
+
+  class FileManager {
+    -outputDirectory: Path
+    +saveChatHistory(history: ChatHistory): Path
+    +loadChatHistory(path: Path): List<String>
+  }
+
+  class ResponseGenerator {
+    -personality: Properties
+    +personalize(template: String, user: User): String
+    +applySentiment(response: String, sentiment: Sentiment): String
+    +getWelcomeMessage(user: User): String
+  }
+
+  class Main {
+    +main(args: String[]): void
+    -createChatBot(): ChatBot
+  }
+}
+
+package "com.chatbot.gui" {
+  class ChatFrame {
+    -chatBot: ChatBot
+    -fileManager: FileManager
+    +sendMessage(): void
+    +clearChat(): void
+    +saveChat(): void
+  }
+
+  class ChatBubblePanel
+  class ModernButton
+  class TypingIndicatorPanel
+  class ThemeManager <<utility>>
+}
+
+package "com.chatbot.model" {
+  enum MessageType { USER; BOT; SYSTEM }
+  enum Sentiment { POSITIVE; NEGATIVE; NEUTRAL }
+  class ConversationStats
+}
+
+package "com.chatbot.util" {
+  class SentimentAnalyzer <<utility>>
+}
+
+package "com.chatbot.exception" {
+  class ChatBotException
+  class RuleLoadException
+  class FileOperationException
+}
+
+AbstractBot <|-- ChatBot
+Responder <|.. ChatBot
+
+ChatBot *-- RuleEngine
+ChatBot *-- ChatHistory
+ChatBot *-- User
+ChatBot *-- ResponseGenerator
+ChatBot *-- ConversationStats
+
+RuleEngine o-- "many" Rule
+ChatHistory o-- "many" Message
+
+ChatFrame --> ChatBot
+ChatFrame --> FileManager
+ChatFrame --> ChatBubblePanel
+ChatFrame --> TypingIndicatorPanel
+
+ChatBot ..> SentimentAnalyzer
+ResponseGenerator ..> User
+RuleLoadException --|> ChatBotException
+FileOperationException --|> ChatBotException
+
+Main --> ChatBot
+Main --> ChatFrame
+
+@enduml
